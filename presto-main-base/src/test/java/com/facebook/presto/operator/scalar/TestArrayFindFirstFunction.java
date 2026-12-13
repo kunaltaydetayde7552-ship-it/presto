@@ -63,6 +63,7 @@ public class TestArrayFindFirstFunction
     @Test
     public void testNegativeOffset()
     {
+        assertFunction("find_first(ARRAY [5, 6], BIGINT '-9223372036854775808', x -> x > 0)", INTEGER, null);
         assertFunction("find_first(ARRAY [5, 6], -2, x -> x > 5)", INTEGER, null);
         assertFunction("find_first(ARRAY [5, 6], -4, x -> x > 0)", INTEGER, null);
         assertFunction("find_first(ARRAY [5, 6, 7, 8], -2, x -> x > 5)", INTEGER, 7);
